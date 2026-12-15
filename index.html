@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FluxoLab, painel financeiro interativo para explorar fluxo de caixa, DRE e vencimentos com dados fictícios.">
+  <meta name="theme-color" content="#102c35">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>FluxoLab · Visão geral</title>
+  <link rel="icon" href="marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="dados.js"></script>
+  <script defer src="financeiro.js"></script>
+  <script defer src="icones.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#conteudo" class="pular">Ir para o conteúdo</a>
+  <div id="fundo" hidden></div>
+  <aside id="barra" aria-label="Menu principal"></aside>
+  <div class="pagina">
+    <header id="topo"></header>
+    <main id="conteudo" tabindex="-1">
+      <noscript>Ative o JavaScript no navegador para usar o painel demonstrativo.</noscript>
+      <div id="cabecalho"></div>
+      <div id="relatorio"></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="titulo-modal"></dialog>
+  <div id="aviso" role="status"></div>
+</body>
+</html>

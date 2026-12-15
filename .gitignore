@@ -1,0 +1,22 @@
+# Repositório de demonstração. Só entram os arquivos previstos.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/index.html
+!/estilo.css
+!/marca.svg
+!/icones.js
+!/dados.js
+!/financeiro.js
+!/app.js
+!/docs/
+/docs/*
+!/docs/painel.png
+!/docs/projeto.md
+!/docs/privacidade.md
+!/testes/
+/testes/*
+!/testes/dados.test.cjs
+!/testes/financeiro.test.cjs
+!/testes/privacidade.test.cjs
