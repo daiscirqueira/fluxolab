@@ -12,9 +12,9 @@ Baixe o projeto, extraia o ZIP e abra [index.html](index.html) em um navegador m
 
 ## Uma investigação em três passos
 
-1. Em **Visão geral**, mantenha todas as áreas e o ano de 2025. Passe o cursor pelos pontos de julho. As saídas somam R$ 116.794,48 e superam as entradas de R$ 113.392,70.
-2. Selecione **Julho de 2025** e abra **DRE gerencial**. Expanda **Resultado financeiro**. O resultado operacional de R$ 285,19 e as tarifas de R$ 3.686,97 explicam o resultado de **−R$ 3.401,78**.
-3. Em **Fluxo de caixa**, escolha **3º tri. de 2025**. Os valores de agosto e setembro compensam a queda de julho. O trimestre termina com variação de **R$ 87.687,43**.
+1. Em **Visão geral**, mantenha todas as áreas e o ano de 2026. Passe o cursor pelos pontos de julho. As saídas somam R$ 116.794,48 e superam as entradas de R$ 113.392,70.
+2. Selecione **Julho de 2026** e abra **DRE gerencial**. Expanda **Resultado financeiro**. O resultado operacional de R$ 285,19 e as tarifas de R$ 3.686,97 explicam o resultado de **−R$ 3.401,78**.
+3. Em **Fluxo de caixa**, escolha **3º tri. de 2026**. Os valores de agosto e setembro compensam a queda de julho. O trimestre termina com variação de **R$ 87.687,43**.
 
 Esse roteiro usa apenas o cenário sintético gerado em [dados.js](dados.js).
 
@@ -33,12 +33,12 @@ Os filtros de período e área acompanham a navegação. Nas listas, pesquise po
 
 ## Critérios de cálculo
 
-- O gerador usa uma semente fixa. Ele reproduz a mesma simulação com 830 baixas de 2024 e 2025 e 84 títulos em aberto com vencimentos de janeiro de 2025 a fevereiro de 2026.
+- O gerador usa uma semente fixa. Ele reproduz a mesma simulação com 830 baixas de 2025 e 2026 e 84 títulos em aberto com vencimentos de janeiro de 2026 a fevereiro de 2027.
 - Todos os cálculos monetários usam centavos inteiros. As saídas aparecem como magnitude nos cartões e com sinal negativo nos demonstrativos.
 - O resultado é a diferença entre entradas e saídas. A margem divide o resultado pelas entradas. Sem base de cálculo, o painel omite a comparação.
 - Anos, trimestres e meses são comparados com o período imediatamente anterior de mesma duração. A variação usa o valor absoluto da base anterior. A margem varia em pontos percentuais.
 - A DRE gerencial usa as baixas para fins didáticos. A simulação contém movimentos operacionais e financeiros. Por isso, o resultado final coincide com a variação do caixa. Não há saldo bancário inicial, apuração fiscal ou DRE contábil por competência.
-- Contas em aberto usam a data de vencimento. A referência para atrasos é **31/12/2025**. Selecione 2026 nas listas para consultar os vencimentos futuros. Ao voltar aos demonstrativos, o painel retorna ao último ano com baixas.
+- Contas em aberto usam a data de vencimento. A referência para atrasos é **31/12/2026**. Selecione 2027 nas listas para consultar os vencimentos futuros. Ao voltar aos demonstrativos, o painel retorna ao último ano com baixas.
 
 ## Como funciona
 

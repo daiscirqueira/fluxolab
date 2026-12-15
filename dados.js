@@ -3,7 +3,8 @@
 (() => {
   'use strict';
 
-  const referencia = '2025-12-31';
+  const anoReferencia = 2026;
+  const referencia = anoReferencia + '-12-31';
   const areas = ['Serviços', 'Projetos', 'Suporte'];
   const movimentos = [];
   let semente = 73;
@@ -63,15 +64,15 @@
   }
 
   // Cenário mensal em milhares de reais e percentual de desembolso.
-  // Em julho de 2025 há um mês de consumo de caixa mesmo com o ano positivo.
+  // Julho do ano de referência consome caixa mesmo com o ano positivo.
   const cenarios = [
     {
-      ano: 2024,
+      ano: anoReferencia - 1,
       entradasMil: [87, 93, 105, 89, 108, 116, 95, 102, 116, 107, 129, 121],
       percentualSaidas: [78, 77, 69, 86, 72, 73, 83, 96, 77, 84, 71, 68]
     },
     {
-      ano: 2025,
+      ano: anoReferencia,
       entradasMil: [101, 116, 109, 127, 120, 144, 114, 132, 151, 139, 158, 166],
       percentualSaidas: [72, 73, 90, 80, 76, 69, 103, 75, 62, 86, 71, 67]
     }
@@ -106,10 +107,11 @@
 
   // Pendências usam vencimento, sem compor o caixa realizado.
   for (let i = 0; i < 14; i++) {
-    const mes = (i < 12 ? '2025-' : '2026-') + String(i % 12 + 1).padStart(2, '0');
+    const ano = anoReferencia + Math.floor(i / 12);
+    const mes = ano + '-' + String(i % 12 + 1).padStart(2, '0');
     const fator = i >= 10 ? 4 : 1;
     areas.forEach((area, j) => {
-      const dia = mes === '2025-12' && j === 0 ? 31 : inteiro(1, 28);
+      const dia = mes === referencia.slice(0, 7) && j === 0 ? 31 : inteiro(1, 28);
       registrar(mes, area, entradas[(i + j) % entradas.length], inteiro(23000, 171000) * fator, true, dia);
       registrar(mes, area, saidas[(i + j) % saidas.length], inteiro(12000, 97000) * fator, true);
     });

@@ -8,7 +8,10 @@ const moeda = valor => brl.format(valor / 100);
 const percentual = valor => valor == null ? '—' : (valor * 100).toFixed(1).replace('.', ',') + '%';
 const dataBR = data => data.split('-').reverse().join('/');
 const categoria = id => base.categorias.find(c => c.id === id).nome;
-const filtro = { periodo:'2025', area:'', termo:'', grupo:'', status:'', pagina:0, trimestre:false };
+const anoReferencia = base.referencia.slice(0, 4);
+const anoAnterior = F.periodo(anoReferencia).anterior;
+const anoFuturo = String(Number(anoReferencia) + 1);
+const filtro = { periodo:anoReferencia, area:'', termo:'', grupo:'', status:'', pagina:0, trimestre:false };
 const telas = {
   painel:['Visão geral','Entradas, saídas e resultado pelo regime de caixa.'],
   caixa:['Fluxo de caixa','Recebimentos e pagamentos pela data da baixa.'],
@@ -57,12 +60,12 @@ function seletor(id,rotulo,figura,opcoes) {
 }
 
 function cabecalho() {
-  const periodos = [2025,2024].map(ano => {
+  const periodos = [anoReferencia,anoAnterior].map(ano => {
     const criar = chave => op(chave,F.periodo(chave).rotulo,filtro.periodo);
-    return `<optgroup label="${ano}">${criar(String(ano))}
+    return `<optgroup label="${ano}">${criar(ano)}
       ${[1,2,3,4].map(t=>criar(ano+'-T'+t)).join('')}
       ${F.meses.map((_,m)=>criar(ano+'-'+String(m+1).padStart(2,'0'))).join('')}</optgroup>`;
-  }).join('') + (emLista()?`<optgroup label="Vencimentos futuros">${op('2026','Ano de 2026',filtro.periodo)}</optgroup>`:'');
+  }).join('') + (emLista()?`<optgroup label="Vencimentos futuros">${op(anoFuturo,F.periodo(anoFuturo).rotulo,filtro.periodo)}</optgroup>`:'');
   const areas = op('','Todas as áreas',filtro.area) + base.areas.map(a=>op(a,a,filtro.area)).join('');
   $('#cabecalho').innerHTML = `
     <div><h1>${telas[tela][0]}</h1><p>${telas[tela][1]}</p></div>
@@ -353,7 +356,7 @@ function fecharOpcoes() {
 }
 function trocarTela() {
   tela=paginaAtual();
-  if(!emLista()&&filtro.periodo==='2026')filtro.periodo='2025';
+  if(!emLista()&&filtro.periodo===anoFuturo)filtro.periodo=anoReferencia;
   Object.assign(filtro,{termo:'',grupo:'',status:'',pagina:0});
   abertos.clear();
   menuCelular(false);
@@ -424,7 +427,7 @@ document.addEventListener('click',e=>{
     case 'fechar':$('#modal').close();break;
     case 'categorias':detalhesCategorias();break;
     case 'limpar':
-      Object.assign(filtro,{area:'',periodo:'2025',termo:'',grupo:'',status:'',pagina:0});
+      Object.assign(filtro,{area:'',periodo:anoReferencia,termo:'',grupo:'',status:'',pagina:0});
       exibir();break;
     case 'exportar':
       $('#opcoes').hidden=!$('#opcoes').hidden;
