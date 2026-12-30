@@ -4,7 +4,7 @@
 
 **914 lançamentos fictícios** · **6 telas** · **3 áreas** · **HTML, CSS e JavaScript**
 
-![Painel FINANDAI com entradas, saídas, margem e pagamentos por categoria](docs/painel.png?v=finandai-ff33638133)
+![Painel FINANDAI com entradas, saídas, margem e pagamentos por categoria](https://raw.githubusercontent.com/daiscirqueira/fluxolab/2c4ad89085d1bb6bed77d4325fdd58a994e084b7/docs/painel.png)
 
 ## Abrir a demonstração
 
