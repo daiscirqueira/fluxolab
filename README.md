@@ -1,10 +1,10 @@
-# FluxoLab · Painel de gestão financeira
+# <img src="marca.svg" width="34" height="34" alt=""> FINANDAI · Painel de gestão financeira
 
-**Por que julho fechou no vermelho se o trimestre terminou positivo?** O FluxoLab permite investigar essa pergunta em uma operação de serviços simulada. O caminho vai da visão anual ao detalhe de cada lançamento, passando pelo fluxo de caixa e pela DRE gerencial.
+**Por que julho fechou no vermelho se o trimestre terminou positivo?** O FINANDAI permite investigar essa pergunta em uma operação de serviços simulada. O caminho vai da visão anual ao detalhe de cada lançamento, passando pelo fluxo de caixa e pela DRE gerencial.
 
 **914 lançamentos fictícios** · **6 telas** · **3 áreas** · **HTML, CSS e JavaScript**
 
-![Painel com entradas, saídas, margem e pagamentos por categoria](docs/painel.png)
+![Painel FINANDAI com entradas, saídas, margem e pagamentos por categoria](docs/painel.png)
 
 ## Abrir a demonstração
 

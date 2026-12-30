@@ -35,14 +35,14 @@ function normalizar(s) {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 }
 const op = (valor,rotulo,atual) => `<option value="${valor}" ${valor===atual?'selected':''}>${rotulo}</option>`;
-const cores = ['#119c85','#606ad2','#e9aa47','#65abd6','#dc7979','#a4b2c1','#805ba2','#7c9473'];
+const cores = ['var(--primaria)','var(--destaque)','#74968b','#a16b51','#788492'];
 let visiveis = new Set(['entradas','saidas']);
 const abertos = new Set();
 
 function navegar() {
   const atalhos = grupo => grupo.map(k => `<a href="#${k}" ${tela===k?'aria-current="page"':''} title="${telas[k][0]}">${icone(k,19)}<span>${telas[k][0]}</span></a>`).join('');
   $('#barra').innerHTML = `
-    <div class="marca"><img width="36" height="36" src="marca.svg" alt=""><span>Fluxo<span>Lab</span></span>
+    <div class="marca"><img width="36" height="36" src="marca.svg" alt=""><span>FINANDAI</span>
       <button class="so-mobile" data-acao="menu" aria-label="Fechar menu">${icone('fechar')}</button></div>
     <nav><h2>Análise</h2>${atalhos(['painel','caixa','dre'])}
     <h2>Operação</h2>${atalhos(['pagar','receber','lancamentos'])}</nav>
@@ -50,9 +50,10 @@ function navegar() {
       <div class="local">${icone('privacidade',21)}<span><strong>Ambiente de teste</strong><small>Dados 100% fictícios</small></span></div>
     </div>`;
   $('#topo').innerHTML = `<button data-acao="menu" class="botao-icone" aria-label="Alternar menu" aria-controls="barra">${icone('menu',20)}</button>
+    <span class="so-mobile marca-movel"><img width="26" height="26" src="marca.svg" alt="">FINANDAI</span>
     <span class="trilha">Financeiro ${icone('direita',12)}</span><strong>${telas[tela][0]}</strong>
     <button class="selo" data-acao="sobre"><i></i>Demonstração</button>`;
-  document.title = 'FluxoLab · ' + telas[tela][0];
+  document.title = 'FINANDAI · ' + telas[tela][0];
 }
 
 function seletor(id,rotulo,figura,opcoes) {
@@ -79,7 +80,7 @@ function cabecalho() {
           <button data-acao="pdf">${icone('imprimir')}Imprimir / PDF</button>
         </div>
       </div>
-    </div><div class="no-papel">FluxoLab · Dados fictícios · ${intervalo().rotulo} · ${filtro.area||'Todas as áreas'}</div>`;
+    </div><div class="no-papel"><img width="24" height="24" src="marca.svg" alt="">FINANDAI · Dados fictícios · ${intervalo().rotulo} · ${filtro.area||'Todas as áreas'}</div>`;
 }
 
 function evolucao(pontos) {
@@ -110,7 +111,7 @@ function cartoes(serie) {
 }
 
 function grafico(serie) {
-  const series = [['entradas','Entradas','#059e82'],['saidas','Saídas','#7173d9']];
+  const series = [['entradas','Entradas','var(--receita)'],['saidas','Saídas','var(--despesa)']];
   const max = Math.max(...serie.flatMap(i=>[i.entradas,i.saidas]));
   const passo = Math.max(100,Math.ceil(max/4/(max>5000000?1000000:100000))*(max>5000000?1000000:100000));
   const X = i=>55+i*554/(serie.length-1);
@@ -129,7 +130,7 @@ function grafico(serie) {
     <path d="${linha(k)} L609,215 L55,215 Z" fill="url(#g-${k})"/>
     <path d="${linha(k)}" fill="none" stroke="${cor}" stroke-width="3" stroke-linecap="round"/>
     ${serie.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d[k])}" r="3.7" fill="white" stroke="${cor}" stroke-width="2.1"/>`).join('')}`).join('');
-  const eixo = [0,1,2,3,4].map(t=>`<line x1="55" x2="609" y1="${Y(t*passo)}" y2="${Y(t*passo)}" stroke="#dae3e9" stroke-dasharray="4 4"/><text x="42" y="${Y(t*passo)+4}" text-anchor="end">${t*passo/100000}</text>`).join('');
+  const eixo = [0,1,2,3,4].map(t=>`<line x1="55" x2="609" y1="${Y(t*passo)}" y2="${Y(t*passo)}" stroke="var(--borda)" stroke-dasharray="4 4"/><text x="42" y="${Y(t*passo)+4}" text-anchor="end">${t*passo/100000}</text>`).join('');
   return `<section class="bloco grafico"><div class="linha-titulo"><h2>Evolução do caixa</h2><div class="legenda">${legenda}</div></div>
     <p>Em R$ mil ${serie.length===6?'· dias do mês':''}</p>
     <div class="plot">
@@ -306,7 +307,7 @@ function exportar() {
   }
   const csv=linhas.map(l=>l.map(t=>'"'+String(t).replaceAll('"','""')+'"').join(';')).join('\r\n');
   const a=document.createElement('a');
-  a.download=`fluxolab-demo-${tela}-${filtro.periodo}${filtro.area?'-'+normalizar(filtro.area):''}.csv`;
+  a.download=`finandai-demo-${tela}-${filtro.periodo}${filtro.area?'-'+normalizar(filtro.area):''}.csv`;
   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -419,7 +420,7 @@ document.addEventListener('click',e=>{
       else document.body.classList.toggle('recolhido');
       break;
     case 'sobre':
-      dialogo('Sobre o FluxoLab',`<p>Uma simulação de gestão financeira para uma operação de serviços. Todos os lançamentos são fictícios e gerados no próprio navegador.</p>
+      dialogo('Sobre o FINANDAI',`<p>Uma simulação de gestão financeira para uma operação de serviços. Todos os lançamentos são fictícios e gerados no próprio navegador.</p>
         <p>Use os filtros para comparar períodos e áreas. A margem de caixa é a diferença entre entradas e saídas dividida pelas entradas. As setas mostram a variação em relação ao período anterior.</p>
         <p>O caixa e a DRE gerencial usam a baixa. As contas em aberto usam o vencimento e a referência fixa de ${dataBR(base.referencia)}.</p>
         <p>O painel funciona offline, sem login, rastreadores ou envio de dados.</p>`);
