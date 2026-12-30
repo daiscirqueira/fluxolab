@@ -1,4 +1,4 @@
-# FluxoLab · Quadro do projeto
+# FINANDAI · Quadro do projeto
 
 **Objetivo** — permitir que alguém explore uma operação financeira simulada, explique a diferença entre realizado e em aberto e confira um resultado até a categoria de origem.
 
