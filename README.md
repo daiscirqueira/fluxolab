@@ -4,7 +4,7 @@
 
 **914 lançamentos fictícios** · **6 telas** · **3 áreas** · **HTML, CSS e JavaScript**
 
-![Painel FINANDAI com entradas, saídas, margem e pagamentos por categoria](docs/painel.png)
+![Painel FINANDAI com entradas, saídas, margem e pagamentos por categoria](docs/painel.png?v=finandai-ff33638133)
 
 ## Abrir a demonstração
 
